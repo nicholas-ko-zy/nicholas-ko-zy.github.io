@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css" />
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.14.0/dist/maplibre-gl.css" />
-    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@~9.2.*/dist/index.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@^9.3.0/dist/index.js'></script>
     <link rel="stylesheet" href=https://cdn.jsdelivr.net/npm/@deck.gl/widgets@~9.2.*/dist/stylesheet.css />
     <style>
     body {
@@ -33,18 +33,75 @@
   z-index: 100;
 }
     </style>
-  </head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@deck.gl/widgets@^9.3.0/dist/stylesheet.css" />
+</head>
   <body>
     <div id="deck-container">
     </div>
-  </body>
+  
+    <div style="
+        position: absolute; 
+        bottom: 0; 
+        right: 0; 
+        background: rgba(255, 255, 255, 0.85); 
+        padding: clamp(2px, 0.6vw, 4px) clamp(4px, 1vw, 8px); 
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        font-size: clamp(8px, 1vw, 11px); 
+        color: #333; 
+        z-index: 99999;
+        border-top-left-radius: 4px;
+        box-shadow: 0 0 4px rgba(0,0,0,0.15);
+        pointer-events: auto;
+        white-space: normal;
+        word-break: break-word;
+        max-width: 95vw;
+        text-align: right;
+    ">
+        Esri, Maxar, Earthstar Geographics, and the GIS User Community
+    </div>
+    
+    <!-- Floating Responsive Network Legend Layer -->
+    <div style="
+        position: absolute;
+        bottom: clamp(28px, 5vw, 42px); /* Pushes legend above the ~22px tall attribution bar */
+        right: clamp(8px, 2vw, 16px);
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: clamp(6px, 1.5vw, 12px) clamp(8px, 2vw, 16px);
+        border-radius: 6px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: clamp(10px, 1.2vw, 13px);
+        color: #333;
+        z-index: 99999;
+        pointer-events: auto;
+        width: clamp(100px, 20vw, 160px);
+    ">
+        <div style="font-weight: bold; margin-bottom: clamp(4px, 1vw, 8px); border-bottom: 1px solid #eee; padding-bottom: clamp(2px, 0.5vw, 4px);">
+            Network Layers
+        </div>
+        
+        <!-- Red Line Item -->
+        <div style="display: flex; align-items: center; margin-bottom: clamp(3px, 0.8vw, 6px);">
+            <div style="width: clamp(14px, 2.5vw, 24px); height: clamp(2px, 0.4vw, 4px); background-color: #FF0000; margin-right: clamp(6px, 1vw, 10px); border-radius: 2px; flex-shrink: 0;"></div>
+            <span>Roads</span>
+        </div>
+        
+        <!-- Green Line Item -->
+        <div style="display: flex; align-items: center;">
+            <div style="width: clamp(14px, 2.5vw, 24px); height: clamp(2px, 0.4vw, 4px); background-color: #00FF00; margin-right: clamp(6px, 1vw, 10px); border-radius: 2px; flex-shrink: 0;"></div>
+            <span>Pedestrian/Bike Paths</span>
+        </div>
+    </div>
+    </body>
+    
+    
   <script>
     const container = document.getElementById('deck-container');
     const jsonInput = {
   "initialViewState": {
-    "latitude": 51.98905,
-    "longitude": 4.35883,
-    "zoom": 17
+    "latitude": 1.441436,
+    "longitude": 103.801881,
+    "zoom": 18
   },
   "layers": [
     {
@@ -43179,7 +43236,7 @@
         255,
         0
       ],
-      "id": "e84ce322-da6d-4a6c-a8c2-80f78b4c127a",
+      "id": "6e3c7b58-4f69-4bac-8a5f-1aff925aa3c9",
       "lineWidthMinPixels": 2
     },
     {
@@ -51044,7 +51101,7 @@
         0,
         0
       ],
-      "id": "7c5420ef-380d-4dd8-a9d7-3e209ce3150d",
+      "id": "a04059d6-c9c8-4884-9549-f7cd77be78d9",
       "lineWidthMinPixels": 2
     }
   ],
@@ -51080,12 +51137,12 @@
   "widgets": [
     {
       "@@type": "ZoomWidget",
-      "id": "4e8f3ec2-de23-4a23-bc3b-14851aa213b1",
+      "id": "68586e1a-ef7d-4e1e-a58a-f27d4aaa4324",
       "placement": "top-right"
     },
     {
       "@@type": "ResetViewWidget",
-      "id": "e26b6cc3-43f6-4bf1-92c5-5642b2a01cbf",
+      "id": "479d10fc-82f7-43df-9756-eec7388b6549",
       "label": "Reset View",
       "placement": "top-right"
     },
@@ -51097,13 +51154,13 @@
         "text": "4-way stop"
       },
       "defaultIsOpen": true,
-      "id": "f1a4807c-6fb1-4218-a496-c5652236ceb0",
+      "id": "aaa096aa-2ef5-4a53-8452-97e3a4fd75c9",
       "marker": {
         "html": "<div style=\"font-size:28px;transform:translate(-50%,-50%);\">\ud83d\udea6</div>"
       },
       "position": [
-        4.35883,
-        51.98905
+        103.801881,
+        1.441436
       ]
     }
   ]
