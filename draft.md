@@ -89,7 +89,7 @@ The final suggestion I have for adding separation when travelling across tracts 
 
 <!-- 1. Intersection Singapore -->
 <div style="display: flex; width: 100%; height: 40vh; overflow: hidden;">
-    <iframe src="/img/blog/20260523_SeparationInPlanning/html/intersections/sg_satellite.html" 
+    <iframe src="/img/blog/20260523_SeparationInPlanning/html/intersections/sg_satellite_reduced_network.html" 
     style="flex: 1; width: 0; height: 100%; border: none;">
     </iframe>
     <iframe src="https://www.google.com/maps/embed?pb=!4v1785288036955!6m8!1m7!1sPl6O1rOuM2A60NMGMj366A!2m2!1d1.441568956034579!2d103.8016610669799!3f122.32233904802719!4f-7.503106594056092!5f0.7820865974627469" 
@@ -110,7 +110,7 @@ During peak hours in Singapore, I've often observed cyclists overtake pedestrian
 
 <!-- 2. Intersection Delft -->
 <div style="display: flex; width: 100%; height: 40vh; overflow: hidden;">
-    <iframe src="/img/blog/20260523_SeparationInPlanning/html/intersections/delft_satellite.html" 
+    <iframe src="/img/blog/20260523_SeparationInPlanning/html/intersections/delft_satellite_reduced_network.html" 
     style="flex: 1; width: 0; height: 100%; border: none;">
     </iframe>
     <iframe

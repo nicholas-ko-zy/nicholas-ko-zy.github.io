@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>pydeck</title>
+        <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.13.0/mapbox-gl.js"></script>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.14.0/dist/maplibre-gl.css" />
+    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@^9.3.0/dist/index.js'></script>
+    <link rel="stylesheet" href=https://cdn.jsdelivr.net/npm/@deck.gl/widgets@~9.2.*/dist/stylesheet.css />
+    <style>
+    body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#deck-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+#deck-container canvas {
+  z-index: 1;
+  background: none;
+}
+
+#deck-container .error_text {
+  color: red;
+  background: none;
+  position: absolute;
+  z-index: 100;
+}
+    </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@deck.gl/widgets@^9.3.0/dist/stylesheet.css" />
+</head>
+  <body>
+    <div id="deck-container">
+    </div>
+  
+    <div style="
+        position: absolute; 
+        bottom: 0; 
+        right: 0; 
+        background: rgba(255, 255, 255, 0.85); 
+        padding: clamp(2px, 0.6vw, 4px) clamp(4px, 1vw, 8px); 
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        font-size: clamp(8px, 1vw, 11px); 
+        color: #333; 
+        z-index: 99999;
+        border-top-left-radius: 4px;
+        box-shadow: 0 0 4px rgba(0,0,0,0.15);
+        pointer-events: auto;
+        white-space: normal;
+        word-break: break-word;
+        max-width: 95vw;
+        text-align: right;
+    ">
+        Esri, Maxar, Earthstar Geographics, and the GIS User Community
+    </div>
+    
+    <!-- Floating Responsive Network Legend Layer -->
+    <div style="
+        position: absolute;
+        bottom: clamp(28px, 5vw, 42px); /* Pushes legend above the ~22px tall attribution bar */
+        right: clamp(8px, 2vw, 16px);
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: clamp(6px, 1.5vw, 12px) clamp(8px, 2vw, 16px);
+        border-radius: 6px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: clamp(10px, 1.2vw, 13px);
+        color: #333;
+        z-index: 99999;
+        pointer-events: auto;
+        width: clamp(100px, 20vw, 160px);
+    ">
+        <div style="font-weight: bold; margin-bottom: clamp(4px, 1vw, 8px); border-bottom: 1px solid #eee; padding-bottom: clamp(2px, 0.5vw, 4px);">
+            Network Layers
+        </div>
+        
+        <!-- Red Line Item -->
+        <div style="display: flex; align-items: center; margin-bottom: clamp(3px, 0.8vw, 6px);">
+            <div style="width: clamp(14px, 2.5vw, 24px); height: clamp(2px, 0.4vw, 4px); background-color: #FF0000; margin-right: clamp(6px, 1vw, 10px); border-radius: 2px; flex-shrink: 0;"></div>
+            <span>Roads</span>
+        </div>
+        
+        <!-- Green Line Item -->
+        <div style="display: flex; align-items: center;">
+            <div style="width: clamp(14px, 2.5vw, 24px); height: clamp(2px, 0.4vw, 4px); background-color: #00FF00; margin-right: clamp(6px, 1vw, 10px); border-radius: 2px; flex-shrink: 0;"></div>
+            <span>Pedestrian/Bike Paths</span>
+        </div>
+    </div>
+    </body>
+    
+    
+  <script>
+    const container = document.getElementById('deck-container');
+    const jsonInput = {
+  "initialViewState": {
+    "latitude": 1.441436,
+    "longitude": 103.801881,
+    "zoom": 17
+  },
+  "layers": [
+    {
+      "@@type": "GeoJsonLayer",
+      "data": [
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801863,
+                1.441367
+              ],
+              [
+                103.801802,
+                1.441486
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801863,
+                1.441367
+              ],
+              [
+                103.801629,
+                1.44126
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801802,
+                1.441486
+              ],
+              [
+                103.801894,
+                1.441534
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801802,
+                1.441486
+              ],
+              [
+                103.801765,
+                1.441567
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801899,
+                1.441291
+              ],
+              [
+                103.801863,
+                1.441367
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801899,
+                1.441291
+              ],
+              [
+                103.801988,
+                1.441322
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801899,
+                1.441291
+              ],
+              [
+                103.801808,
+                1.441225
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801808,
+                1.441225
+              ],
+              [
+                103.801899,
+                1.441291
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801977,
+                1.441116
+              ],
+              [
+                103.801899,
+                1.441291
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.802074,
+                1.441329
+              ],
+              [
+                103.802042,
+                1.441343
+              ],
+              [
+                103.801988,
+                1.441322
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.802178,
+                1.441514
+              ],
+              [
+                103.801954,
+                1.441406
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801653,
+                1.441583
+              ],
+              [
+                103.801708,
+                1.441537
+              ],
+              [
+                103.801765,
+                1.441567
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.80153,
+                1.441367
+              ],
+              [
+                103.801802,
+                1.441486
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801894,
+                1.441534
+              ],
+              [
+                103.801954,
+                1.441406
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801894,
+                1.441534
+              ],
+              [
+                103.802188,
+                1.441678
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801954,
+                1.441406
+              ],
+              [
+                103.801988,
+                1.441322
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801954,
+                1.441406
+              ],
+              [
+                103.801863,
+                1.441367
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801763,
+                1.441804
+              ],
+              [
+                103.801861,
+                1.441603
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801988,
+                1.441322
+              ],
+              [
+                103.802052,
+                1.441155
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801988,
+                1.441322
+              ],
+              [
+                103.801899,
+                1.441291
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801988,
+                1.441322
+              ],
+              [
+                103.802042,
+                1.441343
+              ],
+              [
+                103.802074,
+                1.441329
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801765,
+                1.441567
+              ],
+              [
+                103.80165,
+                1.44182
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801765,
+                1.441567
+              ],
+              [
+                103.801861,
+                1.441603
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801765,
+                1.441567
+              ],
+              [
+                103.801708,
+                1.441537
+              ],
+              [
+                103.801653,
+                1.441583
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801861,
+                1.441603
+              ],
+              [
+                103.801894,
+                1.441534
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801861,
+                1.441603
+              ],
+              [
+                103.801765,
+                1.441567
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801861,
+                1.441603
+              ],
+              [
+                103.801911,
+                1.44164
+              ],
+              [
+                103.801926,
+                1.441699
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801926,
+                1.441699
+              ],
+              [
+                103.801911,
+                1.44164
+              ],
+              [
+                103.801861,
+                1.441603
+              ]
+            ],
+            "type": "LineString"
+          }
+        }
+      ],
+      "getLineColor": [
+        0,
+        255,
+        0
+      ],
+      "id": "f3e314bc-6759-4a8c-90b2-925d04e5fd05",
+      "lineWidthMinPixels": 2
+    },
+    {
+      "@@type": "GeoJsonLayer",
+      "data": [
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801863,
+                1.441367
+              ],
+              [
+                103.801802,
+                1.441486
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801863,
+                1.441367
+              ],
+              [
+                103.801629,
+                1.44126
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801802,
+                1.441486
+              ],
+              [
+                103.801894,
+                1.441534
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801802,
+                1.441486
+              ],
+              [
+                103.80165,
+                1.44182
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801977,
+                1.441116
+              ],
+              [
+                103.801863,
+                1.441367
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.802178,
+                1.441514
+              ],
+              [
+                103.801954,
+                1.441406
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.80153,
+                1.441367
+              ],
+              [
+                103.801802,
+                1.441486
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801894,
+                1.441534
+              ],
+              [
+                103.801954,
+                1.441406
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801894,
+                1.441534
+              ],
+              [
+                103.802188,
+                1.441678
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801954,
+                1.441406
+              ],
+              [
+                103.801863,
+                1.441367
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801954,
+                1.441406
+              ],
+              [
+                103.802052,
+                1.441155
+              ]
+            ],
+            "type": "LineString"
+          }
+        },
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                103.801763,
+                1.441804
+              ],
+              [
+                103.801894,
+                1.441534
+              ]
+            ],
+            "type": "LineString"
+          }
+        }
+      ],
+      "getLineColor": [
+        255,
+        0,
+        0
+      ],
+      "id": "91445691-3b71-4fdc-bffd-2f444569ae0d",
+      "lineWidthMinPixels": 2
+    }
+  ],
+  "mapProvider": "mapbox",
+  "mapStyle": {
+    "layers": [
+      {
+        "id": "esri-satellite-layer",
+        "maxzoom": 22,
+        "minzoom": 0,
+        "source": "esri-satellite",
+        "type": "raster"
+      }
+    ],
+    "sources": {
+      "esri-satellite": {
+        "attribution": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+        "tileSize": 256,
+        "tiles": [
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+        ],
+        "type": "raster"
+      }
+    },
+    "version": 8
+  },
+  "views": [
+    {
+      "@@type": "MapView",
+      "controller": true
+    }
+  ],
+  "widgets": [
+    {
+      "@@type": "ZoomWidget",
+      "id": "7aa8ec2c-0615-4009-97d6-b0841f296eef",
+      "placement": "top-right"
+    },
+    {
+      "@@type": "ResetViewWidget",
+      "id": "1bfeb2dd-c1cc-44e0-9e3c-d603d3f50dd9",
+      "label": "Reset View",
+      "placement": "top-right"
+    },
+    {
+      "@@type": "PopupWidget",
+      "closeButton": true,
+      "closeOnClickOutside": true,
+      "content": {
+        "html": "<div style=\"font-size:12px;\">Intersection</div>"
+      },
+      "defaultIsOpen": true,
+      "id": "ed9b554e-a04e-440e-8e2d-383654b58d16",
+      "marker": {
+        "html": "<div style=\"font-size:28px;transform:translate(-50%,-50%);\">\ud83d\udea6</div>"
+      },
+      "position": [
+        103.801881,
+        1.441436
+      ]
+    }
+  ]
+};
+    const tooltip = false;
+    const customLibraries = null;
+    const configuration = null;
+
+    const deckInstance = createDeck({
+                  container,
+      jsonInput,
+      tooltip,
+      customLibraries,
+      configuration,
+          });
+
+  </script>
+</html>
