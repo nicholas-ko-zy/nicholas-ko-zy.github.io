@@ -89,7 +89,7 @@ The final suggestion I have for adding separation when travelling across tracts 
 
 <!-- 1. Intersection Singapore -->
 <div style="display: flex; width: 100%; height: 40vh; overflow: hidden;">
-    <iframe src="/img/blog/20260523_SeparationInPlanning/html/intersections/sg_satellite_reduced_network.html" 
+    <iframe src="/img/blog/20260523_SeparationInPlanning/html/intersections/sg_satellite.html" 
     style="flex: 1; width: 0; height: 100%; border: none;">
     </iframe>
     <iframe src="https://www.google.com/maps/embed?pb=!4v1785288036955!6m8!1m7!1sPl6O1rOuM2A60NMGMj366A!2m2!1d1.441568956034579!2d103.8016610669799!3f122.32233904802719!4f-7.503106594056092!5f0.7820865974627469" 
@@ -103,7 +103,7 @@ The final suggestion I have for adding separation when travelling across tracts 
     </iframe>
 </div>
 
-<p><em>(Above:  A four-way stop in Admiralty, Singapore)</em></p>
+<p><em>(Above:  An intersection in Admiralty, Singapore)</em></p>
 
 During peak hours in Singapore, I've often observed cyclists overtake pedestrians by moving out of the dotted lines that demarcate where pedestrians and cyclists should cross the road. Cyclists do so at risk of getting hit by oncoming traffic. In comparison, the crossings for cyclists in Delft are separated from vehicles by a wide patch of grass.
 
@@ -124,7 +124,7 @@ During peak hours in Singapore, I've often observed cyclists overtake pedestrian
     ></iframe>
 </div>
 
-<p><em>(Above: A four-way stop with more separation between vehicles and pedestrians in Delft, Netherlands)</em></p>
+<p><em>(Above: An intersection with more separation between vehicles and pedestrians in Delft, Netherlands)</em></p>
 
 My suggestion here would be to add more separation between cyclists and vehicles at interesections. For example, adding planting verges to buffer cyclists from the cars as we see in the Delft example.
 
