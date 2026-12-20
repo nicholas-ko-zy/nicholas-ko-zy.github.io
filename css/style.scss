@@ -493,9 +493,6 @@ article {
 
 /* 2. Responsive adjustments specifically for mobile phones */
 @media screen and (max-width: 480px) and (pointer: coarse) {
-  body {
-    padding-top: 60px; /* Standard height for collapsed Bootstrap navbar */
-  }
 
   article {
     margin: 1em 0 2em 0 !important;
