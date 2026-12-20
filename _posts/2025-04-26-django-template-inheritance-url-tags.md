@@ -72,7 +72,7 @@ Home Template             |  About Template
 :-------------------------:|:-------------------------:
 ![](/img/corey_django/home_page_w_template.png)  | ![](/img/corey_django/about_page_w_template.png)
 
-*Both `home.html` and `about.html` inherit from `base.html` to give a consistently style.*
+*Both `home.html` and `about.html` inherit from `base.html` to achieve a consistent style across pages.*
  
 You'll notice the only difference in both pictures above is the white space between the navigation bar and the sidebar. That area is whatever is between the ```{% raw %} {% block content %} {% endblock content %} {% endraw %}``` code block in our templates.
 
