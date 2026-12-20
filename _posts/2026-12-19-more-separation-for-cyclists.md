@@ -169,4 +169,4 @@ I think Singapore could really benefit from more separation infrastructure for c
 
 [^3]: Another example of separation is train tracks, which allow trains to run seamlessly during peak hours because the tracks are built above or underground. Trains also have dedicated track that run in opposite directions.
 
-[^4]: [LTA and URA, *Walking Cyling Design Guide* (2018)](https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/pdf/ActiveMobilityProposalsandRequirements/Walking%20Cycling%20Design%20Guide%20SG.pdf)
+[^4]: [LTA and URA, *Walking and Cycling Design Guide* (2018)](https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/pdf/ActiveMobilityProposalsandRequirements/Walking%20Cycling%20Design%20Guide%20SG.pdf)
